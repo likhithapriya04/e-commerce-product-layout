@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcane Apparel - Product Details</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f2937; /* Dark Slate Background */
+            --bg-card: #374151; /* Slightly lighter card background */
+            --text-light: #f3f4f6; /* Off-White Text */
+            --primary-accent: #34d399; /* Emerald Green Accent */
+            --primary-hover: #10b981;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* Accent Ring for Focus/Selection */
+        .variant-option:checked + label {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 2px var(--primary-accent);
+        }
+        
+        /* Custom Button Styling */
+        .add-to-cart-btn {
+            background-color: var(--primary-accent);
+            color: var(--bg-dark);
+            transition: all 0.2s ease-in-out;
+        }
+        .add-to-cart-btn:hover {
+            background-color: var(--primary-hover);
+            box-shadow: 0 4px 15px rgba(52, 211, 153, 0.4);
+        }
+        
+        /* Custom Scrollbar for sleekness */
+        .horizontal-scroll {
+            scrollbar-width: none; /* Firefox */
+        }
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        /* Image Zoom Bonus */
+        .main-image-zoom {
+            transform-origin: center center;
+            transition: transform 0.3s ease;
+        }
+        .image-container:hover .main-image-zoom {
+            transform: scale(1.05);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body onload="initProductPage()">
+
+    <!-- Header (Simple) -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-200">Arcane Apparel</h1>
+            <button class="text-gray-400 hover:text-white transition">
+                <!-- Shopping Bag Icon (Lucide SVG equivalent) -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 12.09a2 2 0 0 0 2 1.91h7.42a2 2 0 0 0 2-1.91L23 6H6"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Product Layout (Gallery & Details) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+
+            <!-- 1. PRODUCT GALLERY (Left Column) -->
+            <div class="lg:sticky lg:top-8 self-start flex flex-col-reverse lg:flex-row gap-4">
+                
+                <!-- Scrollable Thumbnails -->
+                <div class="lg:w-28 flex lg:flex-col space-x-2 lg:space-x-0 lg:space-y-2 overflow-x-auto horizontal-scroll p-1">
+                    <button onclick="changeImage('https://placehold.co/1000x1000/4b5563/d1d5db?text=Obsidian', this)" class="thumbnail-btn flex-shrink-0 w-20 h-20 lg:w-full lg:h-auto border-2 border-gray-600 rounded-lg overflow-hidden transition hover:border-[var(--primary-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)]">
+                        <img src="https://placehold.co/100x100/4b5563/d1d5db?text=O" alt="Thumbnail 1" class="w-full h-full object-cover opacity-80">
+                    </button>
+                    <button onclick="changeImage('https://placehold.co/1000x1000/9ca3af/4b5563?text=Silver', this)" class="thumbnail-btn flex-shrink-0 w-20 h-20 lg:w-full lg:h-auto border-2 border-gray-600 rounded-lg overflow-hidden transition hover:border-[var(--primary-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)]">
+                        <img src="https://placehold.co/100x100/9ca3af/4b5563?text=S" alt="Thumbnail 2" class="w-full h-full object-cover opacity-80">
+                    </button>
+                    <button onclick="changeImage('https://placehold.co/1000x1000/10b981/1f2937?text=Forest', this)" class="thumbnail-btn flex-shrink-0 w-20 h-20 lg:w-full lg:h-auto border-2 border-gray-600 rounded-lg overflow-hidden transition hover:border-[var(--primary-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)]">
+                        <img src="https://placehold.co/100x100/10b981/1f2937?text=F" alt="Thumbnail 3" class="w-full h-full object-cover opacity-80">
+                    </button>
+                    <button onclick="changeImage('https://placehold.co/1000x1000/9333ea/ffffff?text=Violet', this)" class="thumbnail-btn flex-shrink-0 w-20 h-20 lg:w-full lg:h-auto border-2 border-gray-600 rounded-lg overflow-hidden transition hover:border-[var(--primary-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-accent)]">
+                        <img src="https://placehold.co/100x100/9333ea/ffffff?text=V" alt="Thumbnail 4" class="w-full h-full object-cover opacity-80">
+                    </button>
+                </div>
+
+                <!-- Main Image (with Zoom Bonus) -->
+                <div class="lg:flex-grow rounded-xl overflow-hidden shadow-2xl mb-4 image-container bg-[var(--bg-card)]">
+                    <img id="main-product-image" src="https://placehold.co/1000x1000/4b5563/d1d5db?text=Obsidian" alt="Main product image of a high-quality stealth jacket" class="w-full h-auto object-cover transition-opacity duration-300 main-image-zoom">
+                </div>
+            </div>
+
+            <!-- PRODUCT DETAILS & FORM (Right Column) -->
+            <div class="mt-8 lg:mt-0 lg:p-4 rounded-xl">
+                <!-- Product Metadata -->
+                <div class="space-y-3 mb-8">
+                    <p class="text-sm font-medium text-gray-400 uppercase tracking-widest">ARCANE APPAREL</p>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">The Stealth Commuter Jacket</h1>
+                    <p class="text-3xl font-bold text-[var(--primary-accent)] pt-2">$299 USD</p>
+                    <div class="flex items-center space-x-2 text-sm text-yellow-400">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-gray-600">★</span>
+                        <span class="text-gray-400">(4.9, 53 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Product Form (Variants, Quantity, Actions) -->
+                <form class="space-y-8">
+
+                    <!-- 3. Variant Selector: Color (Swatches) -->
+                    <div>
+                        <h3 class="text-base font-semibold text-gray-200 mb-3">Color: <span id="selected-color" class="font-normal text-[var(--primary-accent)]">Obsidian</span></h3>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <!-- Color Swatches with hidden radio inputs -->
+                            <input type="radio" id="color-obsidian" name="color" value="Obsidian" class="hidden variant-option" checked data-image="https://placehold.co/1000x1000/4b5563/d1d5db?text=Obsidian">
+                            <label for="color-obsidian" class="w-10 h-10 rounded-full border-2 border-gray-600 transition cursor-pointer hover:border-[var(--primary-accent)]" style="background-color: #4b5563;"></label>
+
+                            <input type="radio" id="color-silver" name="color" value="Silver" class="hidden variant-option" data-image="https://placehold.co/1000x1000/9ca3af/4b5563?text=Silver">
+                            <label for="color-silver" class="w-10 h-10 rounded-full border-2 border-gray-600 transition cursor-pointer hover:border-[var(--primary-accent)]" style="background-color: #9ca3af;"></label>
+
+                            <input type="radio" id="color-forest" name="color" value="Forest" class="hidden variant-option" data-image="https://placehold.co/1000x1000/10b981/1f2937?text=Forest">
+                            <label for="color-forest" class="w-10 h-10 rounded-full border-2 border-gray-600 transition cursor-pointer hover:border-[var(--primary-accent)]" style="background-color: #10b981;"></label>
+
+                            <input type="radio" id="color-violet" name="color" value="Violet" class="hidden variant-option" data-image="https://placehold.co/1000x1000/9333ea/ffffff?text=Violet">
+                            <label for="color-violet" class="w-10 h-10 rounded-full border-2 border-gray-600 transition cursor-pointer hover:border-[var(--primary-accent)]" style="background-color: #9333ea;"></label>
+                            
+                            <!-- 4. Compare Colours Button -->
+                            <button type="button" onclick="openModal('compare-modal')" class="ml-4 text-sm font-semibold text-gray-400 hover:text-[var(--primary-accent)] transition border-b border-dashed border-gray-600">Compare Colours</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Variant Selector: Size (Buttons) -->
+                    <div>
+                        <h3 class="text-base font-semibold text-gray-200 mb-3">Size: <span id="selected-size" class="font-normal text-[var(--primary-accent)]">L</span></h3>
+                        <div class="flex flex-wrap gap-3">
+                            <!-- Size options as buttons -->
+                            <input type="radio" id="size-s" name="size" value="S" class="hidden variant-option">
+                            <label for="size-s" class="w-16 h-12 flex items-center justify-center text-sm border border-gray-600 text-gray-300 rounded-xl cursor-pointer transition hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)] bg-gray-700/50">S</label>
+
+                            <input type="radio" id="size-m" name="size" value="M" class="hidden variant-option">
+                            <label for="size-m" class="w-16 h-12 flex items-center justify-center text-sm border border-gray-600 text-gray-300 rounded-xl cursor-pointer transition hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)] bg-gray-700/50">M</label>
+
+                            <input type="radio" id="size-l" name="size" value="L" class="hidden variant-option" checked>
+                            <label for="size-l" class="w-16 h-12 flex items-center justify-center text-sm border border-gray-600 text-gray-300 rounded-xl cursor-pointer transition hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)] bg-gray-700/50">L</label>
+
+                            <input type="radio" id="size-xl" name="size" value="XL" class="hidden variant-option">
+                            <label for="size-xl" class="w-16 h-12 flex items-center justify-center text-sm border border-gray-600 text-gray-300 rounded-xl cursor-pointer transition hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)] bg-gray-700/50">XL</label>
+                        </div>
+                        
+                        <!-- 2. Size Chart Button with Modal -->
+                        <button type="button" onclick="openModal('size-chart-modal')" class="text-sm mt-4 inline-block text-[var(--primary-accent)] font-semibold hover:underline">View Sizing Guide</button>
+                    </div>
+
+                    <!-- Quantity Selector and Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <!-- Quantity -->
+                        <div class="flex items-center border border-gray-600 rounded-xl overflow-hidden self-start sm:self-auto bg-gray-700/50">
+                            <button type="button" onclick="changeQuantity(-1)" class="p-3 text-xl font-medium text-gray-400 hover:text-white transition focus:outline-none">-</button>
+                            <input type="text" id="quantity" value="1" min="1" readonly class="w-12 text-center bg-transparent text-gray-200 border-x border-gray-600 focus:outline-none p-2 font-bold" aria-label="Quantity">
+                            <button type="button" onclick="changeQuantity(1)" class="p-3 text-xl font-medium text-gray-400 hover:text-white transition focus:outline-none">+</button>
+                        </div>
+                        
+                        <!-- Action Button -->
+                        <button type="submit" class="add-to-cart-btn flex-grow py-4 px-6 rounded-xl text-lg font-extrabold shadow-lg focus:outline-none focus:ring-4 focus:ring-[var(--primary-accent)] focus:ring-opacity-50">
+                            ADD TO CART
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Product Bundle Suggestion -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 my-8 bg-[var(--bg-card)] rounded-xl shadow-inner border border-gray-700">
+        <h2 class="text-xl font-bold mb-4 text-[var(--primary-accent)]">Bundle Offer: Get 10% Off</h2>
+        <div class="md:flex md:items-center justify-between space-y-4 md:space-y-0 md:space-x-8">
+            <div class="flex items-center space-x-4 flex-grow">
+                <!-- Main Product -->
+                <img src="https://placehold.co/80x80/4b5563/d1d5db?text=Jacket" alt="Jacket" class="w-16 h-16 rounded-lg object-cover border border-gray-600">
+                <div class="flex flex-col">
+                    <p class="font-semibold text-sm">Stealth Jacket</p>
+                    <p class="text-gray-400 text-sm">$299</p>
+                </div>
+                <div class="text-2xl font-light text-gray-500 hidden sm:block">+</div>
+                <!-- Complementary Product -->
+                <img src="https://placehold.co/80x80/000000/34d399?text=Gloves" alt="Gloves" class="w-16 h-16 rounded-lg object-cover border border-gray-600">
+                <div class="flex flex-col">
+                    <p class="font-semibold text-sm">Thermal Liner Gloves</p>
+                    <p class="text-gray-400 text-sm">$49</p>
+                </div>
+            </div>
+            
+            <!-- Bundle Action -->
+            <div class="flex-shrink-0 text-center md:text-right">
+                <p class="text-xl font-extrabold text-white mb-2">Total: $313.20 <span class="text-sm font-normal text-gray-400 line-through ml-2">$348</span></p>
+                <button type="button" class="add-to-cart-btn py-2 px-6 rounded-xl text-sm font-bold shadow-md">
+                    Add Bundle to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Tabs for Product Info -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="border-b border-gray-700 mb-6">
+            <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+                <button type="button" data-tab-target="description" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors text-white border-[var(--primary-accent)]">Description</button>
+                <button type="button" data-tab-target="product-info" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors text-gray-400 border-transparent hover:border-gray-500 hover:text-white">Tech Specs</button>
+                <button type="button" data-tab-target="shipping-details" class="tab-button whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors text-gray-400 border-transparent hover:border-gray-500 hover:text-white">Delivery</button>
+            </nav>
+        </div>
+        
+        <!-- Tab Content -->
+        <div id="tab-content" class="bg-[var(--bg-card)] p-6 rounded-xl shadow-lg">
+            <div id="description" class="tab-pane">
+                <p class="text-gray-300 leading-relaxed">The Stealth Commuter Jacket is engineered for the future of urban mobility. Featuring a proprietary Tri-Weave shell, it is 100% waterproof yet incredibly breathable. Its minimalist design hides over five utility pockets, including a secure RF-blocking inner pouch for your phone. Perfect for all four seasons, it’s the only outer layer you need. Tailored for an athletic, contemporary fit.</p>
+            </div>
+            
+            <div id="product-info" class="tab-pane hidden">
+                <ul class="text-gray-300 space-y-3">
+                    <li><span class="font-bold text-[var(--primary-accent)]">Shell:</span> Tri-Weave Graphene Composite</li>
+                    <li><span class="font-bold text-[var(--primary-accent)]">Waterproof Rating:</span> 20,000mm</li>
+                    <li><span class="font-bold text-[var(--primary-accent)]">Weight:</span> 550g (ultra-light)</li>
+                    <li><span class="font-bold text-[var(--primary-accent)]">Features:</span> RF-blocking pocket, magnetic closures, vented back panel.</li>
+                </ul>
+            </div>
+            
+            <div id="shipping-details" class="tab-pane hidden">
+                <p class="text-gray-300 space-y-3">
+                    <span class="font-bold text-[var(--primary-accent)]">Standard Shipping:</span> Free (3-5 Business Days).<br>
+                    <span class="font-bold text-[var(--primary-accent)]">Expedited Shipping:</span> $20 (1-2 Business Days).<br>
+                    90-day hassle-free returns.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 8. Related Products Section (Grid) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-3xl font-extrabold text-white mb-8">Complementary Gear</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Related Product Card 1 -->
+            <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl overflow-hidden hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition relative">
+                <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-2 py-1 rounded-full z-10">BEST SELLER</span>
+                <img src="https://placehold.co/400x400/93c5fd/1f2937?text=Technical+Pants" alt="Tech Pants" class="w-full h-40 object-cover opacity-70 hover:opacity-100 transition duration-300">
+                <div class="p-4">
+                    <p class="font-semibold text-gray-200 truncate">Tactical Stretch Trousers</p>
+                    <p class="text-xl font-bold text-[var(--primary-accent)] mt-1">$159.00</p>
+                </div>
+            </div>
+            
+            <!-- Related Product Card 2 -->
+            <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl overflow-hidden hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition relative">
+                <span class="absolute top-3 left-3 bg-blue-500 text-white text-xs font-semibold px-2 py-1 rounded-full z-10">NEW</span>
+                <img src="https://placehold.co/400x400/fcd34d/1f2937?text=Cap" alt="Trail Cap" class="w-full h-40 object-cover opacity-70 hover:opacity-100 transition duration-300">
+                <div class="p-4">
+                    <p class="font-semibold text-gray-200 truncate">Vapor Running Cap</p>
+                    <p class="text-xl font-bold text-[var(--primary-accent)] mt-1">$35.00</p>
+                </div>
+            </div>
+            
+            <!-- Related Product Card 3 -->
+            <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl overflow-hidden hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition relative">
+                <img src="https://placehold.co/400x400/10b981/ffffff?text=Socks" alt="Merino Socks" class="w-full h-40 object-cover opacity-70 hover:opacity-100 transition duration-300">
+                <div class="p-4">
+                    <p class="font-semibold text-gray-200 truncate">Merino Hiking Socks (Pair)</p>
+                    <p class="text-xl font-bold text-[var(--primary-accent)] mt-1">$22.00</p>
+                </div>
+            </div>
+
+            <!-- Related Product Card 4 -->
+            <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl overflow-hidden hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition relative">
+                <img src="https://placehold.co/400x400/9333ea/1f2937?text=Shirt" alt="Base Layer" class="w-full h-40 object-cover opacity-70 hover:opacity-100 transition duration-300">
+                <div class="p-4">
+                    <p class="font-semibold text-gray-200 truncate">Thermal Base Layer Shirt</p>
+                    <p class="text-xl font-bold text-[var(--primary-accent)] mt-1">$79.00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2. Size Chart Modal (Hidden by default) -->
+    <div id="size-chart-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4" onclick="closeModal('size-chart-modal', event)">
+        <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl w-full max-w-2xl p-6 md:p-8 relative transition-transform duration-300 transform scale-95" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+            <button type="button" class="absolute top-3 right-3 text-gray-400 hover:text-white transition" onclick="closeModal('size-chart-modal')">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-3">Sizing Guide</h3>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-700">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-[var(--primary-accent)] uppercase tracking-wider">Size</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Chest (in)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Sleeve (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        <tr><td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-white">S</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">34-36</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">32</td></tr>
+                        <tr><td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-white">M</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">38-40</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">33</td></tr>
+                        <tr><td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-white">L</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">42-44</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">34</td></tr>
+                        <tr><td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-white">XL</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">46-48</td><td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">35</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 4. Compare Colours Modal (Hidden by default) -->
+    <div id="compare-modal" class="modal-overlay fixed inset-0 z-50 hidden flex items-center justify-center p-4" onclick="closeModal('compare-modal', event)">
+        <div class="bg-[var(--bg-card)] rounded-xl shadow-2xl w-full max-w-4xl p-6 md:p-8 relative transition-transform duration-300 transform scale-95" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+            <button type="button" class="absolute top-3 right-3 text-gray-400 hover:text-white transition" onclick="closeModal('compare-modal')">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-white border-b border-gray-700 pb-3">Color Comparison Tool</h3>
+            
+            <p class="text-sm text-gray-400 mb-6">Select 2 to 4 colors below to see them side-by-side.</p>
+            
+            <div id="color-select-options" class="flex flex-wrap gap-4 justify-center mb-8">
+                <!-- Color Checkboxes -->
+                <label class="flex flex-col items-center cursor-pointer p-2 rounded-xl border-2 border-gray-700 transition hover:border-[var(--primary-accent)]">
+                    <input type="checkbox" name="compare-color" value="Obsidian" data-image="https://placehold.co/300x300/4b5563/d1d5db?text=Obsidian" class="hidden variant-option" checked onchange="updateComparison()">
+                    <div class="w-12 h-12 rounded-full border-2 border-gray-600" style="background-color: #4b5563;"></div>
+                    <span class="text-xs mt-2 font-medium text-gray-300">Obsidian</span>
+                </label>
+
+                <label class="flex flex-col items-center cursor-pointer p-2 rounded-xl border-2 border-gray-700 transition hover:border-[var(--primary-accent)]">
+                    <input type="checkbox" name="compare-color" value="Silver" data-image="https://placehold.co/300x300/9ca3af/4b5563?text=Silver" class="hidden variant-option" checked onchange="updateComparison()">
+                    <div class="w-12 h-12 rounded-full border-2 border-gray-600" style="background-color: #9ca3af;"></div>
+                    <span class="text-xs mt-2 font-medium text-gray-300">Silver</span>
+                </label>
+
+                <label class="flex flex-col items-center cursor-pointer p-2 rounded-xl border-2 border-gray-700 transition hover:border-[var(--primary-accent)]">
+                    <input type="checkbox" name="compare-color" value="Forest" data-image="https://placehold.co/300x300/10b981/1f2937?text=Forest" class="hidden variant-option" onchange="updateComparison()">
+                    <div class="w-12 h-12 rounded-full border-2 border-gray-600" style="background-color: #10b981;"></div>
+                    <span class="text-xs mt-2 font-medium text-gray-300">Forest</span>
+                </label>
+                
+                <label class="flex flex-col items-center cursor-pointer p-2 rounded-xl border-2 border-gray-700 transition hover:border-[var(--primary-accent)]">
+                    <input type="checkbox" name="compare-color" value="Violet" data-image="https://placehold.co/300x300/9333ea/ffffff?text=Violet" class="hidden variant-option" onchange="updateComparison()">
+                    <div class="w-12 h-12 rounded-full border-2 border-gray-600" style="background-color: #9333ea;"></div>
+                    <span class="text-xs mt-2 font-medium text-gray-300">Violet</span>
+                </label>
+            </div>
+
+            <!-- Comparison Gallery -->
+            <div id="comparison-gallery" class="grid gap-4">
+                <!-- Comparison images will be inserted here by JavaScript -->
+            </div>
+            <p id="comparison-message" class="text-center text-sm text-red-400 mt-4 hidden">Please select at least two and a maximum of four colors to compare.</p>
+        </div>
+    </div>
+    
+    <script>
+        // --- JAVASCRIPT FOR INTERACTIVITY AND STATE MANAGEMENT ---
+
+        const productState = {
+            selectedColor: 'Obsidian',
+            selectedSize: 'L',
+        };
+
+        // --- Core Functions ---
+
+        /**
+         * Initializes the page: loads state from localStorage and sets up listeners. (Bonus: localStorage)
+         */
+        function initProductPage() {
+            // Load state from localStorage
+            const savedColor = localStorage.getItem('selectedColor');
+            const savedSize = localStorage.getItem('selectedSize');
+
+            if (savedColor) {
+                productState.selectedColor = savedColor;
+                updateVariantUI('color', savedColor);
+            }
+            if (savedSize) {
+                productState.selectedSize = savedSize;
+                updateVariantUI('size', savedSize);
+            }
+
+            // Set up event listeners for variants
+            document.querySelectorAll('.variant-option').forEach(option => {
+                option.addEventListener('change', handleVariantChange);
+            });
+            
+            // Set up Tab Listeners
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', handleTabClick);
+            });
+            handleTabClick({ target: document.querySelector('[data-tab-target="description"]') }); // Initial tab
+
+            // Ensure the main image and first thumbnail are active on load
+            const firstThumbnail = document.querySelector('.thumbnail-btn');
+            if(firstThumbnail) { changeImage(document.getElementById('main-product-image').src, firstThumbnail); }
+
+            updateComparison();
+            
+            // Setup ESC key listener for modals (Requirement 2 & 4 Accessibility)
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    document.querySelectorAll('.modal-overlay').forEach(modal => {
+                        if (!modal.classList.contains('hidden')) { closeModal(modal.id); }
+                    });
+                }
+            });
+        }
+        
+        /**
+         * Updates the UI state of the variants and updates productState/localStorage.
+         */
+        function updateVariantUI(type, value) {
+            // 1. Update text label
+            const labelEl = document.getElementById(`selected-${type}`);
+            if (labelEl) labelEl.textContent = value;
+            
+            // 2. Select the correct radio button
+            const input = document.getElementById(`${type}-${value.toLowerCase().replace(' ', '-')}`);
+            if (input) input.checked = true;
+        }
+        
+        /**
+         * Handles change event on variant radio buttons.
+         */
+        function handleVariantChange(event) {
+            const type = event.target.name;
+            const value = event.target.value;
+            
+            productState[`selected${type.charAt(0).toUpperCase() + type.slice(1)}`] = value;
+            localStorage.setItem(`selected${type.charAt(0).toUpperCase() + type.slice(1)}`, value);
+
+            updateVariantUI(type, value);
+
+            // If it's a color variant, update the main image
+            if (type === 'color' && event.target.dataset.image) {
+                changeImage(event.target.dataset.image);
+            }
+        }
+
+
+        // --- Requirement 1: Image Gallery ---
+
+        /**
+         * Function to update the main product image and thumbnail focus.
+         */
+        function changeImage(src, element = null) {
+            const mainImage = document.getElementById('main-product-image');
+            
+            // Fade effect
+            mainImage.style.opacity = '0.3'; 
+            setTimeout(() => {
+                mainImage.src = src;
+                mainImage.style.opacity = '1';
+            }, 100);
+
+            // Highlight the active thumbnail/variant element
+            document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+                btn.classList.remove('border-[var(--primary-accent)]', 'border-4');
+                btn.classList.add('border-gray-600', 'border-2');
+            });
+
+            if (element) {
+                element.classList.add('border-[var(--primary-accent)]', 'border-4');
+                element.classList.remove('border-gray-600', 'border-2');
+            }
+        }
+
+        // --- Quantity Control ---
+
+        function changeQuantity(delta) {
+            const quantityInput = document.getElementById('quantity');
+            let current = parseInt(quantityInput.value);
+            let newValue = current + delta;
+            
+            if (newValue >= 1) {
+                quantityInput.value = newValue;
+            }
+        }
+
+
+        // --- Requirement 2 & 4: Modals ---
+
+        /**
+         * Opens a modal by its ID.
+         */
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; 
+            }
+        }
+
+        /**
+         * Closes a modal by its ID, preventing closure if the click was inside the content.
+         */
+        function closeModal(id, event = null) {
+            const modal = document.getElementById(id);
+
+            // Check if click target is the modal overlay itself
+            if (event && event.target !== modal) {
+                return; 
+            }
+
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // --- Requirement 4: Compare Colours Logic ---
+
+        /**
+         * Updates the visual comparison gallery based on selected checkboxes.
+         */
+        function updateComparison() {
+            const gallery = document.getElementById('comparison-gallery');
+            const message = document.getElementById('comparison-message');
+            const checkedColors = Array.from(document.querySelectorAll('input[name="compare-color"]:checked'));
+            
+            gallery.innerHTML = ''; 
+
+            if (checkedColors.length < 2 || checkedColors.length > 4) {
+                message.classList.remove('hidden');
+                // Default to a 2-column mobile, 4-column desktop layout for consistency
+                gallery.className = 'grid grid-cols-2 md:grid-cols-4 gap-4'; 
+                return;
+            }
+            
+            message.classList.add('hidden');
+            
+            // Adjust grid classes dynamically based on selection count
+            if (checkedColors.length === 2) {
+                 gallery.className = 'grid grid-cols-2 gap-4';
+            } else if (checkedColors.length === 3) {
+                 gallery.className = 'grid grid-cols-1 sm:grid-cols-3 gap-4';
+            } else if (checkedColors.length === 4) {
+                 gallery.className = 'grid grid-cols-2 md:grid-cols-4 gap-4';
+            }
+            
+
+            checkedColors.forEach(colorInput => {
+                const colorName = colorInput.value;
+                const imageUrl = colorInput.dataset.image;
+                
+                const card = document.createElement('div');
+                card.className = 'flex flex-col items-center bg-gray-700/50 rounded-xl overflow-hidden shadow-lg border border-gray-600';
+                card.innerHTML = `
+                    <img src="${imageUrl}" alt="${colorName} Jacket" class="w-full h-48 object-cover">
+                    <p class="py-3 font-bold text-sm text-[var(--primary-accent)]">${colorName}</p>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+        
+        // --- Requirement 7: Tabs Logic ---
+
+        function handleTabClick(event) {
+            const targetTabId = event.target.dataset.tabTarget;
+
+            // Deactivate all buttons and panes
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('text-white', 'border-[var(--primary-accent)]');
+                btn.classList.add('text-gray-400', 'border-transparent', 'hover:border-gray-500', 'hover:text-white');
+            });
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                // Add a simple transition class for visual effect
+                pane.classList.add('hidden', 'transition', 'duration-300', 'ease-in-out');
+            });
+
+            // Activate the clicked button and its corresponding pane
+            event.target.classList.remove('text-gray-400', 'border-transparent', 'hover:border-gray-500', 'hover:text-white');
+            event.target.classList.add('text-white', 'border-[var(--primary-accent)]');
+
+            document.getElementById(targetTabId).classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
